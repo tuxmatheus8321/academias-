@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia Tribe - Olaria, RJ | 4.8⭐ (349 Avaliações)</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: #fbbf24;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-decoration: none;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(rgba(30,58,138,0.9), rgba(59,130,246,0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2301021b" width="1200" height="600"/><path fill="%233b82f6" opacity="0.3" d="M0 300Q300 150 600 300T1200 300V600H0z"/></svg>');
+            background-size: cover;
+            color: white;
+            text-align: center;
+            padding: 120px 2rem 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .hero-address {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .status-open {
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #1e3a8a;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .info-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            font-size: 3rem;
+            color: #3b82f6;
+            margin-bottom: 1rem;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .review-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+        }
+
+        .review-date {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        .owner-response {
+            background: #eff6ff;
+            border-left: 4px solid #3b82f6;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 10px;
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA */
+        .cta {
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+            color: white;
+            padding: 1rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(59,130,246,0.4);
+        }
+
+        /* Footer */
+        footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+            
+            .contact-info {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                Academia Tribe
+            </div>
+            <div class="rating">
+                <span class="stars">⭐⭐⭐⭐⭐</span>
+                4.8 (349)
+            </div>
+            <div class="contact-info">
+                <a href="tel:+552135462441" class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    (21) 3546-2441
+                </a>
+                <a href="https://maps.google.com/?q=5P2J+34+Rio+de+Janeiro,+RJ" target="_blank" class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Ver Rotas
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Academia Tribe</h1>
+            <p class="hero-address fade-in">R. Evangelina, 88 - Olaria, Rio de Janeiro - RJ, 21073-250</p>
+            <div class="status-open fade-in">🟢 Aberto · Fecha às 23:00</div>
+            <a href="https://maps.google.com/?q=5P2J+34+Rio+de+Janeiro,+RJ" target="_blank" class="cta-button fade-in">Ver no Google Maps</a>
+        </div>
+    </section>
+
+    <!-- Main Info -->
+    <section class="fade-in">
+        <div class="container">
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>4.8 de 5 Estrelas</h3>
+                    <p>349 avaliações verificadas no Google</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Horário de Funcionamento</h3>
+                    <p>Aberto agora. Fecha às 23:00. Horários de pico: 18h-21h</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h3>Instalações Premium</h3>
+                    <p>Aparelhos novos, climatização completa e profissionais qualificados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews">
+        <div class="container">
+            <h2>⭐ Avaliações dos Clientes</h2>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">WM</div>
+                        <div>
+                            <div><strong>Wagner Mauricio</strong> <span class="review-stars">⭐⭐⭐⭐⭐</span></div>
+                            <div class="review-date">Local Guide · Editado 3 semanas atrás</div>
+                        </div>
+                    </div>
+                    <p>"Academia bem climatizada, limpa e com Profissionais qualificados e Atenciosos."</p>
+                    <div class="owner-response">
+                        <small><strong>Resposta do Proprietário:</strong> Obrigado pelo feedback Wagner! 😊</small>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">LM</div>
+                        <div>
+                            <div><strong>Leonardo Medeiros</strong> <span class="review-stars">⭐⭐⭐⭐⭐</span></div>
+                            <div class="review-date">Local Guide · 6 anos atrás</div>
+                        </div>
+                    </div>
+                    <p>"Excelente academia, aparelhos novos, tudo muito limpo e organizado, pagamentos podem ser feitos no cartão mas sem parcelar, com bons descontos no pagamento trimestral e anual."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="review-avatar">SF</div>
+                        <div>
+                            <div><strong>Stella Fonseca</strong> <span class="review-stars">⭐⭐⭐⭐⭐</span></div>
+                            <div class="review-date">Editado 2 meses atrás</div>
+                        </div>
+                    </div>
+                    <p>"Instalação boa, ótimos aparelhos e bons professores. Muito boa um ótimo ambiente com profissionais de qualidade bem aparelhada TOP."</p>
+                    <div class="owner-response">
+                        <small><strong>Resposta do Proprietário:</strong> Olá Stella, tudo bem? Agradecemos seu feedback público e gostaríamos de explicar alguns pontos que foram identificados pela gestão e serão amenizados em breve.</small>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="#" class="cta-button">Ver Todas as 349 Avaliações</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>4.8</h3>
+                    <p>Nota Média</p>
+                </div>
+                <div class="stat-item">
+                    <h3>349</h3>
+                    <p>Avaliações</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5⭐</h3>
+                    <p>⭐⭐⭐⭐⭐ (Mais comum)</p>
+                </div>
+                <div class="stat-item">
+                    <h3>+6 Anos</h3>
+                    <p>Funcionando</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Venha Treinar na Melhor Academia de Olaria!</h2>
+            <p>Aparelhos novos • Ambiente climatizado • Professores qualificados</p>
+            <a href="tel:+552135462441" class="cta-button">📞 Ligue Agora: (21) 3546-2441</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="https://maps.google.com/?q=5P2J+34+Rio+de+Janeiro,+RJ" target="_blank"><i class="fas fa-map-marker-alt"></i> Ver Localização</a>
+                <a href="tel:+552135462441"><i class="fas fa-phone"></i> (21) 3546-2441</a>
+                <a href="#"><i class="fas fa-star"></i> Avaliar no Google</a>
+                <a href="#"><i class="fas fa-share-alt"></i> Compartilhar</a>
+            </div>
+            <p>&copy; 2024 Academia Tribe - R. Evangelina, 88 - Olaria, RJ. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.background = 'rgba(30, 58, 138, 0.95)';
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.background = 'linear-gradient(135deg, #1e3a8a, #3b82f6)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
